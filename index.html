@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaisaTrack</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="page">
+  <header><div><p class="eyebrow">MY MONEY, IN ONE PLACE</p><h1>PaisaTrack<span>.</span></h1></div><p id="today"></p></header>
+
+  <section class="summary">
+    <article class="balance"><p>Available balance</p><h2 id="balance">₹0</h2><small>Income minus expenses</small></article>
+    <article><p>Money in</p><h2 id="income">₹0</h2><small class="green">Total income</small></article>
+    <article><p>Money out</p><h2 id="expenses">₹0</h2><small class="red">Total expenses</small></article>
+  </section>
+
+  <section class="columns">
+    <article class="card">
+      <p class="eyebrow">KEEP A RECORD</p><h2 id="formTitle">Add a transaction</h2>
+      <form id="entryForm">
+        <input type="hidden" id="editId">
+        <label for="description">What was it for?</label>
+        <input id="description" maxlength="70" placeholder="e.g. Lunch with friends" required>
+        <div class="fields">
+          <div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="250" required></div>
+          <div><label for="type">Type</label><select id="type"><option value="expense">I spent</option><option value="income">I received</option></select></div>
+        </div>
+        <div class="fields">
+          <div><label for="category">Category</label><select id="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>College</option><option>Bills</option><option>Health</option><option>Fun</option><option>Salary</option><option>Other</option></select></div>
+          <div><label for="date">Date</label><input id="date" type="date" required></div>
+        </div>
+        <button class="save" id="saveButton">Add to my records</button>
+        <button class="cancel hide" id="cancelEdit" type="button">Cancel edit</button>
+      </form>
+    </article>
+
+    <article class="card">
+      <p class="eyebrow">WHERE IT GOES</p><h2>My spending</h2>
+      <div class="chart"><canvas id="spendingChart"></canvas></div>
+      <p class="hint" id="chartHint">Add an expense to see your category breakdown.</p>
+    </article>
+  </section>
+
+  <section class="card history">
+    <div class="historyHead"><div><p class="eyebrow">THE DETAILS</p><h2>Transaction history</h2></div>
+      <div class="filters"><input id="search" placeholder="Find something..." type="search"><select id="filter"><option value="all">Everything</option><option value="income">Money in</option><option value="expense">Money out</option></select></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>NAME</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="right">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div>
+    <p class="empty" id="emptyMessage">Nothing here yet. Add your first transaction above.</p>
+  </section>
+  <footer>Small steps make better money habits.</footer>
+</div>
+<script src="app.js"></script>
+</body></html>
